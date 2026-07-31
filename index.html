@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cutline — Passport Photo Bench</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>CUT<span>LINE</span></h1>
+    <span class="tag">passport photo bench</span>
+  </div>
+  <div class="status">
+    workstation offline · no cloud upload<br>
+    output resolution: <b id="dpiStatus">300 DPI</b>
+  </div>
+</header>
+
+<main>
+  <!-- ============ PANEL 1: CROP ============ -->
+  <section class="panel">
+    <div class="panel-head"><span class="num">01</span><h2>Photo &amp; Crop</h2></div>
+
+    <div class="row">
+      <div class="field">
+        <label>Photo size preset</label>
+        <select id="presetSelect">
+          <option value="35x45">35 × 45 mm — India / EU / Schengen</option>
+          <option value="51x51">50 × 50 mm — Standard square</option>
+          <option value="33x48">33 × 48 mm — China visa</option>
+          <option value="51x51b">2 × 2 in — US visa/passport</option>
+          <option value="custom">Custom…</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Width</label>
+        <input type="number" id="targetW" value="35" min="5" step="0.5">
+      </div>
+      <div class="field">
+        <label>Height</label>
+        <input type="number" id="targetH" value="45" min="5" step="0.5">
+      </div>
+      <div class="field">
+        <label>Unit</label>
+        <select id="unitSelect" style="width:80px">
+          <option value="mm">mm</option>
+          <option value="in">in</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="ruler-wrap">
+      <div id="dropzone" class="dropzone">
+        <canvas id="cropCanvas"></canvas>
+        <div class="empty-msg" id="emptyMsg">
+          Paste a photo with <span class="key">Ctrl</span><span class="key">V</span><br>
+          or drag an image file here
+          <br><br>
+          <button class="ghost" id="fileBtn" type="button">Choose file…</button>
+          <input type="file" id="fileInput" accept="image/*" style="display:none">
+        </div>
+      </div>
+    </div>
+
+    <div class="helper-row">
+      <span>Drag the box to reposition · drag the corner to resize · ratio is locked to target size</span>
+      <span class="dims mono" id="cropDims">—</span>
+    </div>
+
+    <div class="btn-row">
+      <button class="accent" id="lockCropBtn" disabled>Use this crop →</button>
+      <button class="ghost" id="clearImgBtn" disabled>Clear photo</button>
+    </div>
+  </section>
+
+  <!-- ============ PANEL 2: SHEET ============ -->
+  <section class="panel">
+    <div class="panel-head"><span class="num">02</span><h2>Print Sheet</h2></div>
+
+    <div class="row">
+      <div class="field">
+        <label>Paper preset</label>
+        <select id="paperPreset">
+          <option value="4x6" selected>6 × 4 in — Photo paper</option>
+          <option value="5x7">7 × 5 in — Photo paper</option>
+          <option value="a4">A4 — 297 × 210 mm</option>
+          <option value="custom">Custom…</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Paper W (in)</label>
+        <input type="number" id="paperW" value="6" step="0.1" min="1">
+      </div>
+      <div class="field">
+        <label>Paper H (in)</label>
+        <input type="number" id="paperH" value="4" step="0.1" min="1">
+      </div>
+      <div class="field">
+        <label>Copies</label>
+        <input type="number" id="copiesInput" value="6" min="1" max="60" style="width:64px">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Margin (mm)</label>
+        <input type="number" id="marginInput" value="4" min="0" step="0.5">
+      </div>
+      <div class="field">
+        <label>Gutter (mm)</label>
+        <input type="number" id="gutterInput" value="2" min="0" step="0.5">
+      </div>
+      <div class="field">
+        <label>Cut guides</label>
+        <select id="guideStyle">
+          <option value="dashed">Dashed line</option>
+          <option value="ticks">Corner ticks</option>
+          <option value="none">None</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>DPI</label>
+        <select id="dpiSelect">
+          <option value="300">300</option>
+          <option value="200">200</option>
+          <option value="150">150</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="capacity" id="capacityBar">Paste a photo and set a crop to build the sheet.</div>
+
+    <div class="sheet-preview">
+      <canvas id="sheetCanvas" width="900" height="600"></canvas>
+    </div>
+
+    <div class="sheets-strip" id="sheetsStrip"></div>
+
+    <div class="btn-row">
+      <button class="accent" id="printBtn" disabled>Print sheet</button>
+      <button id="downloadBtn" disabled>Download PNG</button>
+      <button class="ghost" id="rebuildBtn" disabled>Rebuild layout</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>cutline v0.1 — local prototype, all processing happens in-browser</span>
+  <span id="pageInfo">no photo loaded</span>
+</footer>
+
+<div id="printArea"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
